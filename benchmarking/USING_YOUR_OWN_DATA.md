@@ -126,7 +126,7 @@ and run** below.
 
 There is currently no sample sheet for these workflows. File paths and
 names determine which samples are discovered and how they are grouped.
-Use distinct, shell-safe sample names without spaces. Avoid modality names
+Use distinct, shell-safe sample names without spaces (e.g. sample_123). Avoid modality names
 that are substrings of each other or of unrelated sample names: several
 processes group samples by substring matching.
 
@@ -220,7 +220,7 @@ too. `main.nf` publishes its individual genotypes under
 `<outdir>/1a_individual_vcf/` in this VCF layout, but check their internal
 sample names before using them as input to another run.
 
-### Special VCF experiments
+### VCF experiments testing robustness of findings
 
 These workflows search `params.vcfsDir` using the layout above. Review their
 workflow-specific parameters and `params.outdir` assignments in the entry
@@ -269,6 +269,10 @@ These numbers are illustrative, not recommendations. For pseudobulk the
 helper uses the dataset's `default` threshold and `upper` cap. For real
 data, set each modality explicitly: a missing modality currently falls back
 to zero during filtering even if the dataset entry has a nonzero `default`.
+We recommend about 3x the average read depth of single-cell RNA-seq data for
+the upper cap, and as default 0 so that no data is filtered out by default.
+The modality-labelled thresholds are lower-bounds that can help reduce noise, 
+and these will generally be quite low.
 Read-depth filtering uses VCF `DP`; `params.mpileup_max_depth` separately
 limits depth during BAM genotype calling. Review the other tool-specific
 settings in the [parameter notes](README.md#parameters).

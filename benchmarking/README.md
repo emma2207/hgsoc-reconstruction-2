@@ -15,7 +15,7 @@ This workflow is branched into two paths: one for .vcf files getting fed into to
     - **main_pseudobulk_vs_sc.nf:** variation on `main_from_genotype.nf` comparing pseudobulks with single-cell (or single-nucleus) samples.
 
 ## Software versions
-The original pipeline run used Nextflow **24.04.4**. The Conda YAML files
+The pipeline run used Nextflow **24.04.4**. The Conda YAML files
 pin the versions of their declared dependencies to those recorded in the HPC
 environments used for the analysis.
 
@@ -31,7 +31,7 @@ settings.
 
 ## Running the pipeline
 Run the commands below from the `benchmarking/` directory so that Nextflow loads this directory's `nextflow.config`. 
-First install or load Nextflow and Conda, create the required Conda environments, and adjust the input reference, tool, environment, and output paths in `nextflow.config` for your system. 
+First install or load Nextflow and Conda, create the required Conda environments, and adjust the paths to the reference genome, tools, environment, and output paths in `nextflow.config` for your system. 
 See **Parameters** below for dataset settings. 
 The existing paths and scheduler settings are specific to the original HPC environment.
 Each workflow runs preflight checks for its required inputs, indexes, tool
@@ -46,7 +46,7 @@ Before submitting `run_nf_pipeline.sh`:
 These settings apply to the job running Nextflow itself.
 2. In the `slurm` profile in `nextflow.config`, adjust `process.queue`, `process.clusterOptions`, and resource settings for the jobs Nextflow submits. 
 These are separate from the script's `#SBATCH` settings.
-3. Adapt the `module load` commands to the modules on your cluster. Review the Alpine-specific `PATH`, `CPATH`, and `C_INCLUDE_PATH` exports and remove or change them if they are not appropriate for your system.
+3. Adapt the `module load` commands to the modules on your cluster. Review the HPC-specific `PATH`, `CPATH`, and `C_INCLUDE_PATH` exports and remove or change them if they are not appropriate for your system.
 
 Then submit the script with the desired workflow file as an argument:
 
@@ -58,7 +58,8 @@ The script uses the submission directory as its working directory on Slurm, so s
 It selects the `slurm` profile, uses `benchmarking/nextflow/` for the work directory, enables task output and a trace report, and passes `-resume` to reuse eligible cached tasks.
 
 ### Running Nextflow directly
-Alternatively, after loading Nextflow and Conda and adapting the Slurm profile as above, launch the workflow directly:
+This might be easier to get working initially than the launch script, but it has fewer safeguards.
+After loading Nextflow and Conda and adapting the Slurm profile in `nextflow.config` as above, launch the workflow directly:
 
 ```bash
 nextflow run main.nf -profile slurm
@@ -160,7 +161,7 @@ Modality labels used by the existing datasets include:
 The `ntsm/` folder contains a standalone Nextflow workflow for running NTSM. 
 It maps real-data samples to single- or paired-end FASTQs from SRA metadata, or converts pseudobulk BAMs to FASTQ, then runs NTSM counts and pairwise evaluation. 
 Its entry point, settings, and Conda environment are in `ntsm/main.nf`, `ntsm/nextflow.config`, and `ntsm/ntsm.yml`; launch it with `ntsm/run_nf_pipeline.sh`.
-The original NTSM pipeline run also used Nextflow **24.04.4**. Its
+The NTSM pipeline run also used Nextflow **24.04.4**. Its
 `hgsoc-new` branch selects the organized FASTQ input layout; it does not
 exclude samples by ID.
 For real-data runs, set `params.modalities` in `ntsm/nextflow.config` to
