@@ -294,6 +294,8 @@ settings in the [parameter notes](README.md#parameters).
    nextflow run main.nf -profile slurm -w nextflow -with-trace
    ```
 
+   A small dataset could be a subset of the samples you're trying to test and/or
+   samples that have been subsampled to ~500k UMIs.
    Substitute `main_from_genotype.nf` for VCF inputs, or `local` for the
    profile when appropriate. See the [launch instructions](README.md#running-the-pipeline)
    for Slurm setup and the optional `-resume` flag.
