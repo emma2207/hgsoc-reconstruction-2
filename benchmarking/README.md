@@ -6,6 +6,7 @@ This workflow is branched into two paths: one for .vcf files getting fed into to
 ## Main files
 - **sample-matching.yml:** yml specifying software dependencies for everything but the individual tools.
 - **run_nf_pipeline.sh:** shell script to run the whole pipeline on the cluster
+- **create_conda_envs.sh:** creates all Conda environments from `conda_env_versions/*-installed.yml` (see **Software versions**).
 - **nextflow.config:** specifies global parameters and profiles for different execution environments. Note that the params can easily be overwritten via a command line argument at the time of execution.
 - **main.nf:** main nextflow file. This is the file that needs to be executed to run the whole workflow. This particular main.nf is the most basic one, starting from .bam files.
     - **main_from_genotype.nf:** a variation on `main.nf` where the input is .vcf instead of .bam. I.e. the genotyping has already been performed.
@@ -21,8 +22,21 @@ environments used for the analysis.
 
 The pipeline uses existing environments under `params.conda`; it does not
 automatically create them from these YAML files. Create the environments
-yourself and set `params.conda` and the module `conda` directives to match
-their locations.
+yourself, either with the script below or manually, and set `params.conda` and
+the module `conda` directives to match their locations.
+
+### Creating the Conda environments
+```bash
+./create_conda_envs.sh [-f] <env_dir>
+```
+- `<env_dir>` is where the environments are created (`<env_dir>/<name>`, using
+  the `name:` in each `conda_env_versions/*-installed.yml`). It must match
+  `params.conda` in `nextflow.config` (`${USER}` is expanded); otherwise the
+  script exits without creating anything.
+- If `conda` is not on the path, the script runs `module load miniforge`.
+- Existing environments are skipped; `-f` removes and recreates them.
+- If some environments fail, the others are still created and the failures are
+  listed at the end (non-zero exit code).
 
 ## Using your own dataset
 See [Using your own dataset](USING_YOUR_OWN_DATA.md) for workflow selection,

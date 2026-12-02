@@ -48,7 +48,9 @@ In [`nextflow.config`](nextflow.config), set:
 - `params.conda`: set this to the parent directory containing the Conda
   environments. The workflow expects specific environment subdirectory
   names, so keep those names or update the `conda` directives in the
-  relevant modules. The preflight does not validate Conda environment
+  relevant modules. `./create_conda_envs.sh <env_dir>` creates all of them
+  there and checks that `<env_dir>` matches this parameter (see the README).
+  The preflight does not validate Conda environment
   locations or contents. The tools below were obtained from GitHub repositories;
   set their paths to the corresponding cloned directories, not just their
   Conda dependencies:
@@ -106,7 +108,7 @@ missing CSI indexes for individual input VCFs, and missing required
 reference/tool files. The SNP reference VCF in `params.snp_vcf` does not
 need a pre-existing index; the pipeline prepares an indexed copy.
 It does not check Conda environment locations, contents, or executables;
-create the environments yourself and ensure the module `conda` directives
+create the environments (e.g. with `create_conda_envs.sh`) and ensure the module `conda` directives
 point to them.
 For BAM workflows, the pipeline indexes input BAMs itself, so a pre-existing
 BAM index is not required. The preflight also creates `params.outdir` if
